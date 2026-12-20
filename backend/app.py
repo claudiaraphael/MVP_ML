@@ -139,6 +139,21 @@ class RespostaSaude(BaseModel):
     versoes_compativeis: bool = Field(description="False se as duas versões forem diferentes.")
 
 
+class CampoNumerico(BaseModel):
+    tipo: Literal["inteiro", "decimal"] = Field(description="Tipo do número aceito pelo campo.")
+    minimo: float = Field(description="Menor valor aceito (mínimo observado no treino).")
+    maximo: float = Field(description="Maior valor aceito (máximo observado no treino).")
+
+
+class RespostaMetadados(BaseModel):
+    modelo: str = Field(description="Algoritmo do modelo em uso.")
+    colunas: list[str] = Field(description="Campos da predição, na ordem usada no treino.")
+    categoricas: dict[str, list[str]] = Field(description="Categorias válidas de cada campo categórico.")
+    binarias: list[str] = Field(description="Campos que aceitam 0 ou 1.")
+    numericas: dict[str, CampoNumerico] = Field(description="Faixa e tipo de cada campo numérico.")
+    exemplo: dict[str, str | int | float] = Field(description="Exemplo de entrada válida.")
+
+
 class DetalheErro(BaseModel):
     campo: str = Field(description="Nome do campo com problema.")
     mensagem: str = Field(description="Descrição do problema, em português.")
@@ -192,7 +207,27 @@ app = OpenAPI(
     static_url_path="/static",
 )
 
+def montar_metadados(metadata):
+    """Descreve os campos da predição (categorias, faixas e exemplo) para o front montar o formulário."""
+    numericas = {
+        coluna: CampoNumerico(tipo="inteiro" if coluna in COLUNAS_INTEIRAS else "decimal",
+                              minimo=faixa["min"], maximo=faixa["max"])
+        for coluna, faixa in metadata["numericas"].items()
+    }
+    return RespostaMetadados(
+        modelo=metadata["modelo"],
+        colunas=metadata["colunas_entrada"],
+        categoricas=metadata["categoricas"],
+        binarias=metadata["binarias"],
+        numericas=numericas,
+        exemplo=EXEMPLO_ENTRADA,
+    ).model_dump()
+
+
+METADADOS_FORMULARIO = montar_metadados(METADATA)
+
 tag_saude = Tag(name="Saúde", description="Verificação do funcionamento da API.")
+tag_metadados = Tag(name="Metadados", description="Descrição dos campos aceitos pela predição.")
 tag_predicao = Tag(name="Predição", description="Previsão de sucesso de um título com o modelo treinado.")
 
 
@@ -207,6 +242,13 @@ def saude():
         versao_scikit_learn_atual=sklearn.__version__,
         versoes_compativeis=METADATA["versao_scikit_learn"] == sklearn.__version__,
     ).model_dump()
+
+
+@app.get("/metadados", tags=[tag_metadados], summary="Lista os campos, categorias e faixas aceitos",
+         responses={"200": RespostaMetadados})
+def metadados():
+    """Fornece ao front-end as categorias válidas, as faixas numéricas e um exemplo, lidos do metadata.json."""
+    return METADADOS_FORMULARIO
 
 
 @app.post("/predicao", tags=[tag_predicao], summary="Prevê se um título será um hit",

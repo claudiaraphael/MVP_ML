@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previsão de hits de streaming</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>Esse título vai ser um hit?</h1>
+    <p>Informe as características de um título de streaming conhecidas no lançamento. O modelo estima se ele ficará
+      4 semanas ou mais no Top 10.</p>
+  </header>
+
+  <p class="aviso" role="note">
+    <strong>Dados sintéticos.</strong> O modelo foi treinado com um dataset gerado por código, sem títulos reais.
+    O resultado serve para demonstrar o projeto e não vale para títulos de verdade.
+  </p>
+
+  <main>
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>Sobre o título</legend>
+        <div id="grupo-categoricas" class="grade"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Duração, investimento e audiência</legend>
+        <div id="grupo-numericas" class="grade"></div>
+      </fieldset>
+
+      <div class="acoes">
+        <button type="submit" id="botao-prever" disabled>Prever</button>
+        <button type="button" id="botao-exemplo" class="secundario" disabled>Preencher exemplo</button>
+      </div>
+    </form>
+
+    <p id="mensagem-geral" class="mensagem-erro" role="alert" hidden></p>
+
+    <section id="resultado" class="resultado" aria-live="polite" hidden>
+      <h2 id="resultado-rotulo"></h2>
+      <p id="resultado-pontuacao"></p>
+      <p class="nota">
+        A pontuação não é uma chance de acerto e não deve ser comparada a 50%: o modelo dá peso extra à classe
+        "hit", então pode classificar um título como hit mesmo com pontuação abaixo de 50%.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Documentação da API: <a href="/openapi/swagger">/openapi/swagger</a></p>
+  </footer>
+</body>
+</html>
