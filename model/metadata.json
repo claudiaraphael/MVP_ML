@@ -1,0 +1,113 @@
+{
+  "versao_scikit_learn": "1.6.1",
+  "versao_python": "3.13.12",
+  "semente": 42,
+  "modelo": "SVM",
+  "hiperparametros": {
+    "C": 0.5,
+    "class_weight": "balanced",
+    "gamma": 0.1,
+    "escala": "StandardScaler"
+  },
+  "alvo": "top10_hit",
+  "classe_positiva": 1,
+  "criterio_classe": "predict() do pipeline; a probabilidade (predict_proba) nao tem limiar fixo em 0,5 no SVM com class_weight balanced",
+  "colunas_entrada": [
+    "content_type",
+    "genre",
+    "country_of_origin",
+    "maturity_rating",
+    "is_original",
+    "is_franchise",
+    "based_on_book",
+    "release_month",
+    "runtime_min",
+    "star_power",
+    "budget_musd",
+    "marketing_musd",
+    "social_buzz_k"
+  ],
+  "categoricas": {
+    "content_type": [
+      "Documentary",
+      "Movie",
+      "Series"
+    ],
+    "genre": [
+      "Action",
+      "Animation",
+      "Comedy",
+      "Crime",
+      "Drama",
+      "Fantasy",
+      "Horror",
+      "Reality",
+      "Romance",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "country_of_origin": [
+      "Brazil",
+      "France",
+      "Germany",
+      "India",
+      "Japan",
+      "Mexico",
+      "Nigeria",
+      "South Korea",
+      "Spain",
+      "Turkey",
+      "United Kingdom",
+      "United States"
+    ],
+    "maturity_rating": [
+      "TV-14",
+      "TV-MA",
+      "TV-PG",
+      "TV-Y"
+    ]
+  },
+  "binarias": [
+    "is_original",
+    "is_franchise",
+    "based_on_book"
+  ],
+  "numericas": {
+    "release_month": {
+      "min": 1.0,
+      "max": 12.0
+    },
+    "runtime_min": {
+      "min": 20.0,
+      "max": 163.0
+    },
+    "star_power": {
+      "min": 0.0,
+      "max": 9.6
+    },
+    "budget_musd": {
+      "min": 0.1,
+      "max": 217.6
+    },
+    "marketing_musd": {
+      "min": 0.0,
+      "max": 58.0
+    },
+    "social_buzz_k": {
+      "min": 1.5,
+      "max": 1751.9
+    }
+  },
+  "metricas_validacao_cruzada": {
+    "f1": 0.5284494455728819
+  },
+  "metricas_holdout": {
+    "precisao": 0.46534653465346537,
+    "recall": 0.5968253968253968,
+    "f1": 0.5229485396383866,
+    "pr_auc": 0.4855104218041267,
+    "roc_auc": 0.7224284817505157,
+    "acuracia": 0.7141666666666666
+  },
+  "dataset": "What Makes a Netflix Show a Hit? 6,000 Titles (Kaggle, vedauv, CC0). Dados sinteticos."
+}

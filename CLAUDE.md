@@ -23,6 +23,28 @@ Fonte dos requisitos: `requisitos_puc.md` (enunciado da PUC). Em caso de conflit
 
 ---
 
+## Estado atual (atualizado após a Fase 2)
+
+- **Fases 0, 1 e 2 concluídas.** Próxima: Fase 3 (back-end), junto com a 4.
+- **Ambiente:** Python 3.13, `.venv` na raiz (ignorado pelo git). Versões em `requirements.txt` alinhadas ao `pip-freeze.txt` do repositório googlecolab/backend-info (conferido em 20/12/2026): scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6, joblib 1.6.0, flask 3.1.3, flask-openapi3 4.3.2, pydantic 2.14.4, pytest 9.2.0, matplotlib 3.10.0. A versão do Python do Colab não foi confirmada (fontes divergentes: 3.12 ou 3.13). O `matplotlib` entrou só por causa do notebook.
+- **Dataset:** confirmado por mim que não foi usado na disciplina.
+- **Fase 1, decisões aprovadas (13 features + alvo):**
+  - Categóricas (4): `content_type`, `genre`, `country_of_origin`, `maturity_rating`.
+  - Binárias (3): `is_original`, `is_franchise`, `based_on_book`.
+  - Numéricas (6): `release_month`, `runtime_min`, `star_power`, `budget_musd`, `marketing_musd`, `social_buzz_k`.
+  - Alvo: `top10_hit`.
+  - Descartadas: `title_id`, `title` (identificadores); `views_28d_m`, `weeks_in_top10` (vazamento: `top10_hit` == `weeks_in_top10` >= 4); `imdb_rating` (nota só existe depois do lançamento; decisão de projeto: prever antes do lançamento); `num_seasons` (consequência do sucesso); `release_year` (sem tendência e fora do intervalo na predição real).
+- **Fase 2, resultado de referência** (semente 42, execução local; `notebook/MVP_Classificacao_Streaming_Hits.ipynb`): escolhido pelo F1 de validação cruzada, SVM com `StandardScaler`, `class_weight="balanced"`, `C=0.5`, `gamma=0.1`. F1 (CV) 0,528. No holdout: precisão 0,465, recall 0,597, F1 0,523, PR-AUC 0,486, ROC-AUC 0,722. A árvore empata tecnicamente (F1 de CV 0,518; holdout 0,532). KNN e Naive Bayes ficam em torno de 0,39.
+- **O modelo exportado pode ser outro** na execução do Colab. O back-end e o teste não devem assumir o algoritmo: tudo vem de `model/metadata.json` e do pipeline.
+- **Contrato de `model/metadata.json`** (chaves geradas pelo notebook): `versao_scikit_learn`, `versao_python`, `semente`, `modelo`, `hiperparametros`, `alvo`, `classe_positiva`, `criterio_classe` (texto: a classe vem de `predict()`; a probabilidade do SVM com `class_weight` balanceado não tem limiar em 0,5), `colunas_entrada` (ordem do treino), `categoricas` (dicionário coluna -> lista de categorias), `binarias` (lista), `numericas` (dicionário coluna -> `min`/`max` observados no treino), `metricas_validacao_cruzada`, `metricas_holdout`, `dataset`.
+- **`model/test_set.csv`:** as 13 features + `top10_hit` (1.200 linhas, 20% estratificado).
+- **Fase 3, estado:** `backend/app.py` escrito e testado por mim (cliente de teste do Flask e `curl`); aguarda minha revisão. Pacote extra aprovado: `flask-openapi3-swagger==5.31.0` (a interface Swagger não vem no flask-openapi3 4.x). Swagger em `/openapi/swagger`, especificação em `/openapi/openapi.json`. Rotas: `GET /saude`, `POST /predicao`. O Flask serve `frontend/` (`GET /` devolve `index.html`; arquivos em `/static/`). Modelo Pydantic de entrada gerado de `metadata.json` (faixas observadas no treino; campos extras rejeitados). Classe vem de `predict()`; `probabilidade_hit` é só uma pontuação (no SVM local, 242 de 1.200 linhas do holdout têm classe hit com probabilidade < 0,5).
+- **Artefatos em `model/`:** os arquivos atuais foram gerados localmente (Python 3.13, scikit-learn 1.6.1), com autorização minha, só para desenvolver. Substituir pelos do Colab quando eu os baixar.
+- **Pendências minhas (não do Claude):** dar push do CSV; rodar o notebook em sessão nova do Colab e salvar uma cópia no GitHub (para guardar as saídas); baixar `pipeline.joblib`, `metadata.json` e `test_set.csv` do Colab para `model/`; fazer os commits. Enquanto os arquivos do Colab não estiverem em `model/`, usar como desenvolvimento os gerados localmente, se eu pedir.
+- **Seção 12 do notebook** (segurança) é um esboço; refinar na Fase 6.
+
+---
+
 ## 2. Dataset
 
 **Arquivo:** `data/streaming_show_hits.csv` ("What Makes a Netflix Show a Hit? 6,000 Titles", Kaggle, autor `vedauv`). Documentação em `data/README.md` e `data/datasheet.md`.
@@ -43,7 +65,7 @@ Fonte dos requisitos: `requisitos_puc.md` (enunciado da PUC). Em caso de conflit
 - `views_28d_m`, `weeks_in_top10`: resultados medidos depois do lançamento. Vazamento de alvo. Descartar.
 - `top10_hit`: é o alvo `y`.
 
-**Colunas em dúvida (decidir na Fase 1, não assumir):**
+**Colunas que estavam em dúvida (RESOLVIDO na Fase 1: as quatro foram descartadas, ver "Estado atual"; o texto abaixo fica como registro do motivo):**
 - `imdb_rating`: nota de audiência só existe depois que o público assiste. Pode não estar disponível "no momento do lançamento". O `data/README.md` a lista entre as features, mas a pergunta é se ela existiria na hora de uma predição real.
 - `social_buzz_k`: o dicionário diz "menções no lançamento", então é plausível como feature, mas confirmar o critério de tempo.
 - `num_seasons`: para séries, temporadas lançadas dependem do sucesso. Verificar se há vazamento (correlação com o alvo, e se é 1 para não-séries).
@@ -138,9 +160,9 @@ As pastas já existem (vazias). O back-end usa Swagger (via Flask-OpenAPI3). Se 
 
 Cada fase termina com um **ponto de parada**: resumo do que foi feito e espera pela minha aprovação.
 
-### Fase 0 — Preparação (parcialmente feita)
+### Fase 0 — Preparação (concluída)
 - Já existem: `.gitignore`, `requirements.txt` (numpy, pandas, scikit-learn, joblib, flask, flask-openapi3, pydantic, pytest, com versões fixadas) e as pastas vazias.
-- Pendente: revisar `requirements.txt` (as versões foram escolhidas para o projeto anterior e nunca foram instaladas ou verificadas contra o Colab) e criar o ambiente virtual local (me dê o comando, não execute sem eu aprovar).
+- Feito: `requirements.txt` revisado (as versões antigas não instalavam em Python 3.13) e `.venv` criado e instalado com minha aprovação.
 - **Critério de saída:** ambiente instalável, sem código de modelo.
 
 ### Fase 1 — Inspeção dos dados (sem modelagem)
@@ -240,11 +262,7 @@ Escrever, no final do notebook e no README, uma reflexão curta e específica de
 
 | Decisão | Fase |
 |---|---|
-| Quais colunas em dúvida entram como feature (`imdb_rating`, `social_buzz_k`, `num_seasons`, `release_year`) | 1 |
-| Confirmar que o dataset não foi usado na disciplina | 1 |
 | Formato final da citação (usuário `vedauv`, URL do Kaggle, data de acesso) | 1 |
-| Métrica principal de seleção (F1 ou recall da classe positiva) | 2 |
-| Tipo de Naive Bayes (há muitas dummies; `GaussianNB` vs `BernoulliNB`/`CategoricalNB`) e grids de hiperparâmetros | 2 |
 | Convenções da sprint de full stack (estrutura de pastas, nomes de rotas) | 3 |
 | Categorias no Pydantic: fixas no código (Literal/Enum) ou geradas de `metadata.json` | 3 |
 | Flask serve o front ou front separado | 3 |
