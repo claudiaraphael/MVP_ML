@@ -14,8 +14,7 @@ indicadores (original da plataforma, franquia, adaptação de livro).
 ## Dataset
 
 *What Makes a Netflix Show a Hit? 6,000 Titles*, usuário Kaggle `vedauv`, licença **CC0** (domínio público).
-Fonte: https://www.kaggle.com/datasets/vedauv/what-makes-a-netflix-show-a-hit-6000-titles (acessado em
-[PREENCHER: DD/MM/AAAA]).
+Fonte: https://www.kaggle.com/datasets/vedauv/what-makes-a-netflix-show-a-hit-6000-titles
 
 > **Os dados são sintéticos:** foram gerados por código e não contêm títulos reais nem dados pessoais. O modelo
 > aprende as regras do gerador, então os resultados **não valem para títulos reais**.

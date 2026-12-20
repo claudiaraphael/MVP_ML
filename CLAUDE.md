@@ -46,14 +46,13 @@ Fonte dos requisitos: `requisitos_puc.md` (enunciado da PUC). Em caso de conflit
 - **Fase 5 aprovada.**
 - **Fase 6, estado:** seção 12 do notebook reescrita (editada só essa célula do `.ipynb`; uma célula de código nova imprime quantos vetores de suporte o modelo guarda) e `README.md` criado na raiz só com título e a seção de segurança; a Fase 7 completa o README. Decisões minhas: citar só a Lei 13.709/2018 e os princípios (sem números de artigos); hash do modelo só descrito, não implementado. Verificado: notebook roda inteiro com a célula nova; afirmações sobre o front (sem `innerHTML`, sem URL externa, sem `localStorage`) e sobre CORS conferidas no código. Não verificado: o texto da lei; auditoria de dependências não foi feita.
 - **Fase 6 aprovada.**
-- **Fase 7, estado:** `README.md` completo (objetivo, dataset e citação, Colab, execução, API, testes, estrutura, segurança); `bank.csv` e `bank-names.txt` removidos do disco. Verificado por mim: comandos `curl` (bash) e `Invoke-RestMethod` (PowerShell) do README respondem; clone limpo do HEAD instala `requirements.txt` e passa 10/10 no `pytest`, e o app sobe dele; URL raw do CSV no GitHub responde 200. **Placeholder para eu preencher no README:** data de acesso do dataset.
+- **Fase 7, estado:** `README.md` completo (objetivo, dataset e citação, Colab, execução, API, testes, estrutura, segurança); `bank.csv` e `bank-names.txt` removidos do disco. Verificado por mim: comandos `curl` (bash) e `Invoke-RestMethod` (PowerShell) do README respondem; clone limpo do HEAD instala `requirements.txt` e passa 10/10 no `pytest`, e o app sobe dele; URL raw do CSV no GitHub responde 200. A data de acesso do dataset foi retirada do README por decisão minha.
 - **Pendências minhas para a entrega (nenhuma depende do Claude):**
   1. Commitar (README, seção 12 do notebook, remoção dos bancos, CLAUDE.md) e dar push. **Obrigatório.**
   2. Deixar o repositório público e testar o link do repositório e o do Colab em aba anônima. **Obrigatório.**
   3. Rodar o notebook em sessão nova do Colab e salvar uma cópia no GitHub, para guardar as saídas. **Muito recomendado:** o notebook nunca foi executado no Colab (só localmente) e o bloco do notebook vale 4 pontos.
   4. Baixar `pipeline.joblib`, `metadata.json` e `test_set.csv` do Colab, substituir os de `model/` e rodar `pytest`. **Opcional:** os arquivos locais usam o mesmo scikit-learn 1.6.1 e funcionam; os do Colab só garantem que o modelo entregue é o do notebook que o professor vê.
-  5. Preencher a data de acesso do dataset no README (`[PREENCHER: DD/MM/AAAA]`) ou remover o trecho.
-  6. Conferir no navegador a página Swagger (corpo de exemplo) e o formulário do front, que o Claude não conseguiu abrir.
+  5. Conferir no navegador a página Swagger (corpo de exemplo) e o formulário do front, que o Claude não conseguiu abrir.
 - **Artefatos em `model/`:** os arquivos atuais foram gerados localmente (Python 3.13, scikit-learn 1.6.1), com autorização minha, só para desenvolver. Substituir pelos do Colab quando eu os baixar.
 - **Seção 12 do notebook** (segurança) é um esboço; refinar na Fase 6.
 
