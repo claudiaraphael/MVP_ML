@@ -43,8 +43,18 @@ Fonte dos requisitos: `requisitos_puc.md` (enunciado da PUC). Em caso de conflit
 - **Fase 4, estado:** `frontend/index.html`, `style.css` e `script.js` escritos; o formulário é montado em JS a partir de `/metadados`; categorias mostradas com os valores originais (em inglês), rótulos e interface em português. Verificado por mim: sintaxe do JS (`node --check`), ids do JS presentes no HTML, rotas `/`, `/static/*`, `/metadados` respondendo e 42 combinações extremas aceitas pela API. **Não verificado:** renderização e comportamento no navegador (sem acesso a navegador); aguarda meu teste de ponta a ponta.
 - **Fase 4 aprovada.**
 - **Fase 5, estado:** `tests/test_model.py` (10 testes) e `tests/gerar_modelo_dummy.py` escritos. Limites aprovados por mim: recall >= 0,55 e F1 >= 0,48 (classe hit, holdout). Modelo candidato via variável de ambiente `MODELO_PIPELINE`. Verificado: modelo real passa 10/10; `DummyClassifier` falha recall, F1 e consistência com o metadata (3 falhas); modelo que chama tudo de hit passa no recall e falha no F1 (0,416) e na consistência.
+- **Fase 5 aprovada.**
+- **Fase 6, estado:** seção 12 do notebook reescrita (editada só essa célula do `.ipynb`; uma célula de código nova imprime quantos vetores de suporte o modelo guarda) e `README.md` criado na raiz só com título e a seção de segurança; a Fase 7 completa o README. Decisões minhas: citar só a Lei 13.709/2018 e os princípios (sem números de artigos); hash do modelo só descrito, não implementado. Verificado: notebook roda inteiro com a célula nova; afirmações sobre o front (sem `innerHTML`, sem URL externa, sem `localStorage`) e sobre CORS conferidas no código. Não verificado: o texto da lei; auditoria de dependências não foi feita.
+- **Fase 6 aprovada.**
+- **Fase 7, estado:** `README.md` completo (objetivo, dataset e citação, Colab, execução, API, testes, estrutura, segurança); `bank.csv` e `bank-names.txt` removidos do disco. Verificado por mim: comandos `curl` (bash) e `Invoke-RestMethod` (PowerShell) do README respondem; clone limpo do HEAD instala `requirements.txt` e passa 10/10 no `pytest`, e o app sobe dele; URL raw do CSV no GitHub responde 200. **Placeholder para eu preencher no README:** data de acesso do dataset.
+- **Pendências minhas para a entrega (nenhuma depende do Claude):**
+  1. Commitar (README, seção 12 do notebook, remoção dos bancos, CLAUDE.md) e dar push. **Obrigatório.**
+  2. Deixar o repositório público e testar o link do repositório e o do Colab em aba anônima. **Obrigatório.**
+  3. Rodar o notebook em sessão nova do Colab e salvar uma cópia no GitHub, para guardar as saídas. **Muito recomendado:** o notebook nunca foi executado no Colab (só localmente) e o bloco do notebook vale 4 pontos.
+  4. Baixar `pipeline.joblib`, `metadata.json` e `test_set.csv` do Colab, substituir os de `model/` e rodar `pytest`. **Opcional:** os arquivos locais usam o mesmo scikit-learn 1.6.1 e funcionam; os do Colab só garantem que o modelo entregue é o do notebook que o professor vê.
+  5. Preencher a data de acesso do dataset no README (`[PREENCHER: DD/MM/AAAA]`) ou remover o trecho.
+  6. Conferir no navegador a página Swagger (corpo de exemplo) e o formulário do front, que o Claude não conseguiu abrir.
 - **Artefatos em `model/`:** os arquivos atuais foram gerados localmente (Python 3.13, scikit-learn 1.6.1), com autorização minha, só para desenvolver. Substituir pelos do Colab quando eu os baixar.
-- **Pendências minhas (não do Claude):** dar push do CSV; rodar o notebook em sessão nova do Colab e salvar uma cópia no GitHub (para guardar as saídas); baixar `pipeline.joblib`, `metadata.json` e `test_set.csv` do Colab para `model/`; fazer os commits. Enquanto os arquivos do Colab não estiverem em `model/`, usar como desenvolvimento os gerados localmente, se eu pedir.
 - **Seção 12 do notebook** (segurança) é um esboço; refinar na Fase 6.
 
 ---
@@ -53,7 +63,7 @@ Fonte dos requisitos: `requisitos_puc.md` (enunciado da PUC). Em caso de conflit
 
 **Arquivo:** `data/streaming_show_hits.csv` ("What Makes a Netflix Show a Hit? 6,000 Titles", Kaggle, autor `vedauv`). Documentação em `data/README.md` e `data/datasheet.md`.
 
-**Natureza:** dataset **sintético**, gerado em Python (seed 1601). Sem títulos reais e sem dados pessoais. Licença CC0. Isso precisa aparecer no notebook, no README e no vídeo: as conclusões descrevem o gerador, não o mundo real.
+**Natureza:** dataset **sintético**, gerado em Python (seed 1601). Sem títulos reais e sem dados pessoais. Licença CC0. Isso precisa aparecer no notebook e no README: as conclusões descrevem o gerador, não o mundo real.
 
 **Verificado nos dados (rodado, não copiado da documentação):**
 - 6.000 linhas, 21 colunas, separador `,`, sem valores ausentes, sem linhas duplicadas.
@@ -79,7 +89,7 @@ A decisão sobre cada uma é minha, com base nos números que você mostrar. Reg
 
 **Fonte e citação:** https://www.kaggle.com/datasets/vedauv/what-makes-a-netflix-show-a-hit-6000-titles (URL informada por mim; o sufixo `?resource=download` é irrelevante e fica de fora). O autor aparece apenas como o usuário Kaggle `vedauv`; o nome real não foi confirmado, então cite o usuário e não invente nome nem ano. Data de acesso: preencher com a data real do download. No README e no notebook vão a fonte, a licença CC0 e o aviso de que o dataset é sintético.
 
-**Pendência de repositório:** `data/` ainda contém `bank.csv` e `bank-names.txt` (do projeto anterior, já commitados). Não apague sem eu pedir; apenas lembre na Fase 7 de decidir se saem do repositório.
+**Resolvido na Fase 7:** `bank.csv` e `bank-names.txt` (projeto anterior) foram removidos do disco por pedido meu; a remoção ainda precisa ser commitada por mim.
 
 **URL raw usada no notebook (só funciona depois que eu commitar e der push do CSV):**
 `https://raw.githubusercontent.com/claudiaraphael/MVP_ML/master/data/streaming_show_hits.csv`
@@ -101,7 +111,6 @@ Disciplina: Engenharia de Sistemas de Software Inteligentes (PUC, pós-graduaç�
 | Integração do modelo com a aplicação full stack | 2,0 |
 | Teste automatizado PyTest de desempenho do modelo | 1,0 |
 | Código limpo, capricho e qualidade (boas práticas de Python) | 1,0 |
-| Vídeo de até 3 minutos | 2,0 |
 
 **Dataset:** precisa ser de classificação e **diferente dos datasets vistos na disciplina**. Eu confirmo isso com o professor ou o material; você não consegue verificar, e deve me lembrar disso na Fase 1. Deve ser carregado por URL dentro do notebook, sem configuração manual.
 
@@ -122,7 +131,7 @@ Disciplina: Engenharia de Sistemas de Software Inteligentes (PUC, pós-graduaç�
 
 **Item 6:** reflexão sobre desenvolvimento de software seguro (ex.: anonimização) aplicada a este problema.
 
-**Entrega:** link do repositório público no GitHub contendo notebook, código completo (incluindo o teste), vídeo de até 3 minutos mostrando a aplicação chamando o modelo, e arquivos auxiliares. O link precisa funcionar na hora da entrega.
+**Entrega:** link do repositório público no GitHub contendo notebook, código completo (incluindo o teste) e arquivos auxiliares. O link precisa funcionar na hora da entrega.
 
 **Stack definida:** Python, Scikit-Learn, Flask com **Flask-OpenAPI3 (documentação Swagger/OpenAPI)** no back-end, HTML + CSS + JavaScript puro (front-end), PyTest.
 
@@ -224,7 +233,7 @@ Seções, cada uma com célula de texto antes do código:
 - `tests/test_model.py` carrega `model/pipeline.joblib` e `model/test_set.csv`.
 - Testes: (a) o arquivo do modelo carrega; (b) a saída tem o formato esperado; (c) recall e F1 da classe positiva no holdout ficam **acima de limites** definidos por mim com base no resultado do notebook, com margem pequena; (d) o teste usa só o holdout nunca visto no tuning.
 - Os limites ficam em constantes no topo do arquivo, com comentário explicando o critério.
-- **Prova de que o teste funciona:** rodar uma vez com um modelo propositalmente ruim (ex.: `DummyClassifier`) e mostrar que falha. Isso também serve de cena para o vídeo.
+- **Prova de que o teste funciona:** rodar uma vez com um modelo propositalmente ruim (ex.: `DummyClassifier`) e mostrar que falha.
 - **Parada:** eu aprovo os limites antes de fixá-los.
 
 ### Fase 6 — Item 6: segurança e anonimização
@@ -238,10 +247,9 @@ Escrever, no final do notebook e no README, uma reflexão curta e específica de
 - O vazamento de alvo com `weeks_in_top10` e `views_28d_m` como exemplo de cuidado de engenharia.
 - **Parada:** eu reviso o texto.
 
-### Fase 7 — README, vídeo e entrega
-- README: objetivo, dataset (sintético, CC0, fonte), como abrir o notebook no Colab, como rodar o back-end e o front, endereço da documentação Swagger, como rodar o PyTest, estrutura do repo, link do vídeo.
-- Roteiro do vídeo (**no máximo 3 min**, vale 2 pontos): notebook (30 s), aplicação em uso (1 min), PyTest passando e falhando (30 s), análise e conclusão (30 s). Você escreve o roteiro, eu gravo.
-- Checklist final: repositório público, CSV commitado e URL raw funcionando, notebook abre no Colab pela URL do GitHub e roda sem erros em sessão nova, link funciona em aba anônima, `requirements.txt` instalável, decisão sobre remover `bank.csv` e `bank-names.txt`, `requisitos_puc.md` mantido ou não no repo.
+### Fase 7 — README e entrega
+- README: objetivo, dataset (sintético, CC0, fonte), como abrir o notebook no Colab, como rodar o back-end e o front, endereço da documentação Swagger, como rodar o PyTest, estrutura do repo.
+- Checklist final: repositório público, CSV commitado e URL raw funcionando, notebook abre no Colab pela URL do GitHub e roda sem erros em sessão nova, link funciona em aba anônima, `requirements.txt` instalável. Decidido: `requisitos_puc.md` fica no repo; sem licença de código declarada.
 
 ---
 
@@ -271,4 +279,3 @@ Escrever, no final do notebook e no README, uma reflexão curta e específica de
 | Categorias no Pydantic: fixas no código (Literal/Enum) ou geradas de `metadata.json` | 3 |
 | Flask serve o front ou front separado | 3 |
 | Limites numéricos do PyTest | 5 |
-| O que fazer com `bank.csv` e `bank-names.txt` em `data/` | 7 |
